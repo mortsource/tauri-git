@@ -1,0 +1,12 @@
+{
+  "name": "tauri-git",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "cd .tauri && tauri dev",
+    "build": "cd .tauri && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

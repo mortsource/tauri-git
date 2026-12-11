@@ -1,0 +1,6 @@
+.vscode/
+target/
+gen/
+node_modules/
+
+TODO.md

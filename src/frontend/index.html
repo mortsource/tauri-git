@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header data-tauri-drag-region>
+        <h1 data-tauri-drag-region>Git Tracker</h1>
+        <span id="summary" data-tauri-drag-region></span>
+        <div class="actions">
+          <button id="settingsBtn" title="Settings">&#9881;</button>
+          <button id="refresh" title="Refresh">&#8635;</button>
+          <button id="hide" title="Hide to tray">&#8211;</button>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="main" id="main">
+          <section class="calendar" id="heat">
+            <div class="months" id="months"></div>
+            <div class="grid-wrap">
+              <div class="dow"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+              <div class="grid" id="grid"></div>
+            </div>
+            <div class="legend" id="legend">
+              <span>Less</span>
+              <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i
+              ><i class="cell l3"></i><i class="cell l4"></i>
+              <span>More</span>
+            </div>
+          </section>
+
+          <section class="commits">
+            <h2>
+              <span id="dayTitle">Today</span>
+              <span id="dayCount"></span>
+              <button id="backToToday" hidden>Back to today</button>
+            </h2>
+            <ul id="commits"></ul>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <h3>Commits by repo <span>&middot; last year</span></h3>
+          <div class="rows" id="rows"></div>
+        </aside>
+      </div>
+
+      <section class="settings" id="settings" hidden>
+        <h2>Settings</h2>
+        <p class="hint">
+          Folders to scan for git repositories. Each is searched up to six levels deep, and
+          folders like node_modules are skipped.
+        </p>
+        <p class="error" id="rootsError" hidden></p>
+        <div class="roots" id="roots"></div>
+        <label class="webhook">
+          <span class="hint">Discord webhook URL. New commits are posted there. Leave empty to turn off.</span>
+          <span class="webhook-row">
+            <input id="webhook" type="password" spellcheck="false" autocomplete="off" />
+            <button id="testWebhook" class="btn" type="button">Test</button>
+          </span>
+        </label>
+        <p class="error" id="webhookError" hidden></p>
+        <label class="toggle">
+          <input id="autostart" type="checkbox" />
+          <span>Start with Windows</span>
+        </label>
+        <div class="settings-actions">
+          <button id="addRoot" class="btn">Add folder&hellip;</button>
+          <button id="closeSettings" class="btn primary">Done</button>
+        </div>
+      </section>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>
